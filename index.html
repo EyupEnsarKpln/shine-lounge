@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shine Kafe & Lounge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/2c42a5a89a.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #ffffff;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #10B981;
+            border-radius: 9999px;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-soft 2s infinite;
+        }
+
+        @keyframes pulse-soft {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .modal-overlay {
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .modal-content {
+            animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#09090b]/80 backdrop-blur-xl border-b border-[#27272a]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="font-bold text-base sm:text-lg tracking-tight">SHINE KAFE</span>
+                <span
+                    class="hidden sm:inline text-[10px] font-medium text-zinc-600 border border-zinc-800 px-1.5 py-0.5 rounded-md tracking-widest uppercase">Lounge</span>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-full p-1">
+                <button id="tab-home-btn" onclick="switchTab('home')"
+                    class="pill-btn px-4 sm:px-5 py-1.5 text-xs font-semibold rounded-full bg-zinc-800 text-white transition-colors duration-200">
+                    Ana Sayfa
+                </button>
+                <button id="tab-menu-btn" onclick="switchTab('menu')"
+                    class="pill-btn px-4 sm:px-5 py-1.5 text-xs font-semibold rounded-full text-zinc-500 hover:text-zinc-300 transition-colors duration-200">
+                    Dijital Menü
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+        <!-- TAB 1: ANA SAYFA -->
+        <div id="tab-home" class="tab-content pt-12 sm:pt-20 pb-16">
+
+            <!-- Hero Section -->
+            <section class="mb-16 sm:mb-24">
+                <p class="text-xs font-medium text-zinc-500 uppercase tracking-[0.2em] mb-5">
+                    İstanbul · Kafe & Lounge
+                </p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
+                    Şehrin Ortasında<br>
+                    <span class="text-zinc-500">Rafine Bir Mola.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-light">
+                    Seçkin nargile serileri, dünya mutfağının özel lezzetleri, dev ekranda maç yayınları, geniş açık &
+                    kapalı alan ve oyun salonu ile keyifli anlar sizi bekliyor.
+                </p>
+            </section>
+
+            <!-- Bento Platform -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-20">
+
+                <!-- Card 1: Gastronomi & Nargile -->
+                <div
+                    class="bg-[#18181b] border border-[#27272a] rounded-2xl p-6 flex flex-col justify-between min-h-[220px] transition-colors duration-200 hover:border-zinc-700">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fa-solid fa-utensils text-zinc-500 text-sm"></i>
+                            <span class="text-[10px] font-medium text-zinc-600 uppercase tracking-widest">01</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-2">Gastronomi & Nargile</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Dünya mutfağından taze hazırlanan lezzetler ve premium tütün harmanlarıyla mükemmel uyum.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800 text-xs font-medium text-zinc-400">
+                        Sıcak & Soğuk Başlangıçlar
+                    </div>
+                </div>
+
+                <!-- Card 2: Canlı Maç Yayınları -->
+                <div
+                    class="bg-[#18181b] border border-[#27272a] rounded-2xl p-6 flex flex-col justify-between min-h-[220px] transition-colors duration-200 hover:border-zinc-700">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fa-solid fa-tv text-zinc-500 text-sm"></i>
+                            <div class="flex items-center gap-1.5 bg-zinc-800/80 px-2 py-1 rounded-full">
+                                <span class="live-dot"></span>
+                                <span class="text-[10px] font-bold text-emerald-500 tracking-widest">CANLI</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-2">Canlı Maç Yayınları</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Derbi ve Avrupa maçlarını dev ekranda, lounge konforuyla izleme ayrıcalığı.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800 text-xs font-medium text-zinc-400">
+                        4K Dev Ekran Yayın
+                    </div>
+                </div>
+
+                <!-- Card 3: Açık Alan & Oyun Salonu -->
+                <div
+                    class="bg-[#18181b] border border-[#27272a] rounded-2xl p-6 flex flex-col justify-between min-h-[220px] transition-colors duration-200 hover:border-zinc-700">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fa-solid fa-gamepad text-zinc-500 text-sm"></i>
+                            <span class="text-[10px] font-medium text-zinc-600 uppercase tracking-widest">03</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-2">Açık Alan & Oyun Salonu</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Geniş ferah teras ve oyun konsollarıyla keyifli vakit geçirmek için tasarlandı.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800 text-xs font-medium text-zinc-400">
+                        PlayStation & Tavla
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Banner -->
+            <div
+                class="border-t border-zinc-800 pt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div>
+                    <h4 class="text-lg font-semibold tracking-tight mb-1">Açık ve sıcak bir atmosfer.</h4>
+                    <p class="text-sm text-zinc-500">Hemen yerinizi ayırtmak için bizimle iletişime geçin.</p>
+                </div>
+                <button onclick="switchTab('menu')"
+                    class="flex items-center gap-2 bg-white text-zinc-950 font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-zinc-200 transition-colors duration-200">
+                    Dijital Menüyü Görüntüle
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: DİJİTAL MENÜ -->
+        <div id="tab-menu" class="tab-content hidden pt-8 pb-16">
+
+            <!-- Sticky Category Navigation -->
+            <nav
+                class="sticky top-[73px] z-30 bg-[#09090b]/90 backdrop-blur-xl py-4 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-8 border-b border-zinc-900">
+                <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                    <button onclick="scrollToCategory('populer')"
+                        class="flex-shrink-0 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 text-xs font-medium px-4 py-2 rounded-full transition-colors duration-200">
+                        Popüler
+                    </button>
+                    <button onclick="scrollToCategory('dunya')"
+                        class="flex-shrink-0 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 text-xs font-medium px-4 py-2 rounded-full transition-colors duration-200">
+                        Dünya Mutfağı
+                    </button>
+                    <button onclick="scrollToCategory('icecek')"
+                        class="flex-shrink-0 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 text-xs font-medium px-4 py-2 rounded-full transition-colors duration-200">
+                        İçecekler
+                    </button>
+                    <button onclick="scrollToCategory('nargile')"
+                        class="flex-shrink-0 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 text-xs font-medium px-4 py-2 rounded-full transition-colors duration-200">
+                        Nargile
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Menu Sections -->
+            <div class="space-y-16">
+
+                <!-- Category: Popüler -->
+                <section id="populer" class="scroll-mt-[140px]">
+                    <div class="flex items-baseline gap-3 mb-6 border-b border-zinc-800 pb-3">
+                        <h2 class="text-2xl font-bold tracking-tight">Popüler</h2>
+                        <p class="text-xs text-zinc-600 font-medium uppercase tracking-widest">Sezon Favorileri</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                        <div onclick="openProductDetail(this)" data-name="Trüflü Burger & Fries"
+                            data-image="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                            data-desc="160g dana eti, trüf mayonez, cheddar peyniri, çıtır patates kızartması"
+                            data-price="320 TL" data-prep="15 dk" data-score="4.9 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Trüflü Burger & Fries">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Trüflü Burger & Fries</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">160g dana eti, trüf mayonez,
+                                    cheddar peyniri, çıtır patates kızartması</p>
+                                <span class="font-semibold text-white text-sm">320 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Shine Special Mix"
+                            data-image="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase"
+                            data-price="450 TL" data-prep="5 dk" data-score="5.0 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Shine Special Mix">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Shine Special Mix</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Nane, elma, taze ananas ve
+                                    gizli baharat harmanı, seramik kase</p>
+                                <span class="font-semibold text-white text-sm">450 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Nachos Platter"
+                            data-image="https://images.unsplash.com/photo-1582169296194-e4d644c48063?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Mısır cipsi, eritilmiş cheddar, jalapeno, guacamole ve ekşi krema"
+                            data-price="240 TL" data-prep="10 dk" data-score="4.7 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1582169296194-e4d644c48063?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Nachos Platter">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Nachos Platter</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Mısır cipsi, eritilmiş
+                                    cheddar, jalapeno, guacamole ve ekşi krema</p>
+                                <span class="font-semibold text-white text-sm">240 TL</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Category: Dünya Mutfağı -->
+                <section id="dunya" class="scroll-mt-[140px]">
+                    <div class="flex items-baseline gap-3 mb-6 border-b border-zinc-800 pb-3">
+                        <h2 class="text-2xl font-bold tracking-tight">Dünya Mutfağı</h2>
+                        <p class="text-xs text-zinc-600 font-medium uppercase tracking-widest">Sıcak & Soğuk</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                        <div onclick="openProductDetail(this)" data-name="Trüflü Fettuccine"
+                            data-image="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Taze fettuccine, kremalı sos, siyah trüf, yaşlı parmesan" data-price="380 TL"
+                            data-prep="18 dk" data-score="4.8 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Trüflü Fettuccine">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Trüflü Fettuccine</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Taze fettuccine, kremalı sos,
+                                    siyah trüf, yaşlı parmesan</p>
+                                <span class="font-semibold text-white text-sm">380 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Margherita Pizza"
+                            data-image="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+                            data-desc="İnce hamur, taze mozzarella, domates sos, fesleğen" data-price="300 TL"
+                            data-prep="20 dk" data-score="4.7 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Margherita Pizza">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Margherita Pizza</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">İnce hamur, taze mozzarella,
+                                    domates sos, fesleğen</p>
+                                <span class="font-semibold text-white text-sm">300 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Tavuk Wrap & Cips"
+                            data-image="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Izgara tavuk, taze sebzeler, özel soslu lavaş, çıtır cips" data-price="240 TL"
+                            data-prep="12 dk" data-score="4.6 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Tavuk Wrap & Cips">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Tavuk Wrap & Cips</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Izgara tavuk, taze sebzeler,
+                                    özel soslu lavaş, çıtır cips</p>
+                                <span class="font-semibold text-white text-sm">240 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Çıtır Tavuk Bucket"
+                            data-image="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Çıtır panko kaplı tavuk parçaları, special dip sos ve patates"
+                            data-price="280 TL" data-prep="16 dk" data-score="4.8 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Çıtır Tavuk Bucket">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Çıtır Tavuk Bucket</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Çıtır panko kaplı tavuk
+                                    parçaları, special dip sos ve patates</p>
+                                <span class="font-semibold text-white text-sm">280 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Cheesecake"
+                            data-image="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Fırınlanmış New York usulü cheesecake, taze çilek sosu" data-price="160 TL"
+                            data-prep="5 dk" data-score="4.9 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Cheesecake">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Cheesecake</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Fırınlanmış New York usulü
+                                    cheesecake, taze çilek sosu</p>
+                                <span class="font-semibold text-white text-sm">160 TL</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Category: İçecekler -->
+                <section id="icecek" class="scroll-mt-[140px]">
+                    <div class="flex items-baseline gap-3 mb-6 border-b border-zinc-800 pb-3">
+                        <h2 class="text-2xl font-bold tracking-tight">İçecekler</h2>
+                        <p class="text-xs text-zinc-600 font-medium uppercase tracking-widest">Yenileici & Sıcak</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                        <div onclick="openProductDetail(this)" data-name="Geleneksel Limonata"
+                            data-image="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Taze sıkılmış limon, nane, damla sakızı şerbeti" data-price="80 TL"
+                            data-prep="5 dk" data-score="4.8 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Geleneksel Limonata">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Geleneksel Limonata</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Taze sıkılmış limon, nane,
+                                    damla sakızı şerbeti</p>
+                                <span class="font-semibold text-white text-sm">80 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Buzlu Çay & Şeftali"
+                            data-image="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Soğuk demlenmiş siyah çay, taze şeftali püresi" data-price="90 TL"
+                            data-prep="4 dk" data-score="4.7 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Buzlu Çay & Şeftali">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Buzlu Çay & Şeftali</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Soğuk demlenmiş siyah çay,
+                                    taze şeftali püresi</p>
+                                <span class="font-semibold text-white text-sm">90 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Türk Kahvesi"
+                            data-image="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Mangalda pişirilmiş, bol köpüklü, lokum eşliğinde" data-price="60 TL"
+                            data-prep="8 dk" data-score="4.9 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Türk Kahvesi">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Türk Kahvesi</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Mangalda pişirilmiş, bol
+                                    köpüklü, lokum eşliğinde</p>
+                                <span class="font-semibold text-white text-sm">60 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Buzlu Caramel Latte"
+                            data-image="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Espresso, buz, süt ve özel karamel sosu" data-price="110 TL" data-prep="5 dk"
+                            data-score="4.8 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Buzlu Caramel Latte">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Buzlu Caramel Latte</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Espresso, buz, süt ve özel
+                                    karamel sosu</p>
+                                <span class="font-semibold text-white text-sm">110 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Classic Mojito"
+                            data-image="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Taze nane, limon, soda ve bol buz ile ferahlatıcı içecek" data-price="120 TL"
+                            data-prep="4 dk" data-score="4.9 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Classic Mojito">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Classic Mojito</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Taze nane, limon, soda ve bol
+                                    buz ile ferahlatıcı içecek</p>
+                                <span class="font-semibold text-white text-sm">120 TL</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Category: Nargile -->
+                <section id="nargile" class="scroll-mt-[140px]">
+                    <div class="flex items-baseline gap-3 mb-6 border-b border-zinc-800 pb-3">
+                        <h2 class="text-2xl font-bold tracking-tight">Nargile</h2>
+                        <p class="text-xs text-zinc-600 font-medium uppercase tracking-widest">Premium Harmanlar</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                        <div onclick="openProductDetail(this)" data-name="Shine Special Mix"
+                            data-image="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase"
+                            data-price="450 TL" data-prep="5 dk" data-score="5.0 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Shine Special Mix">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Shine Special Mix</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Nane, elma, taze ananas ve
+                                    gizli baharat harmanı, seramik kase</p>
+                                <span class="font-semibold text-white text-sm">450 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Taze Nane & Limon"
+                            data-image="https://images.unsplash.com/photo-1610100448370-4c5d2b66d6a3?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Doğal taze nane yaprakları, limon kabuğu, hafif ferahlatıcı karışım"
+                            data-price="380 TL" data-prep="4 dk" data-score="4.8 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1610100448370-4c5d2b66d6a3?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Taze Nane & Limon">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Taze Nane & Limon</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Doğal taze nane yaprakları,
+                                    limon kabuğu, hafif ferahlatıcı karışım</p>
+                                <span class="font-semibold text-white text-sm">380 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Çift Elma Serisi"
+                            data-image="https://images.unsplash.com/photo-1582201939062-5d5b7b2c5f7e?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Klasik kırmızı ve yeşil elma karışımı, buzlu sap" data-price="350 TL"
+                            data-prep="4 dk" data-score="4.7 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1582201939062-5d5b7b2c5f7e?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Çift Elma Serisi">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Çift Elma Serisi</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Klasik kırmızı ve yeşil elma
+                                    karışımı, buzlu sap</p>
+                                <span class="font-semibold text-white text-sm">350 TL</span>
+                            </div>
+                        </div>
+
+                        <div onclick="openProductDetail(this)" data-name="Tropik Patlama"
+                            data-image="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+                            data-desc="Mango, passion fruit, şeftali ve özel buzlu kase sunumu" data-price="480 TL"
+                            data-prep="6 dk" data-score="4.9 / 5.0"
+                            class="cursor-pointer transition-transform duration-300 hover:scale-[1.02] bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+                                class="object-cover h-48 w-full" alt="Tropik Patlama">
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-semibold text-white mb-1">Tropik Patlama</h3>
+                                <p class="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1">Mango, passion fruit, şeftali
+                                    ve özel buzlu kase sunumu</p>
+                                <span class="font-semibold text-white text-sm">480 TL</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <p class="text-xs text-zinc-600 uppercase tracking-widest mb-2">Çalışma Saatleri</p>
+                    <p class="text-zinc-300 font-light">Her Gün 12:00 - 02:00</p>
+                </div>
+                <div>
+                    <p class="text-xs text-zinc-600 uppercase tracking-widest mb-2">Konum</p>
+                    <p class="text-zinc-300 font-light">Levent, İstanbul, Türkiye</p>
+                </div>
+                <div class="sm:text-right">
+                    <p class="text-xs text-zinc-600 uppercase tracking-widest mb-2">Sosyal Medya</p>
+                    <a href="#"
+                        class="text-zinc-300 font-light hover:text-white transition-colors inline-flex items-center gap-2">
+                        <i class="fa-brands fa-instagram text-xs"></i>
+                        @shine.kafe
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-zinc-900 text-xs text-zinc-600 font-light">
+                © 2026 Shine Kafe & Lounge. Tüm hakları saklıdır.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Product Modal -->
+    <div id="productModal"
+        class="modal-overlay fixed inset-0 bg-black/70 backdrop-blur-md hidden justify-center items-center z-50 p-4"
+        onclick="closeProductDetail(event)">
+        <div class="modal-content bg-[#18181b] border border-[#27272a] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto no-scrollbar relative"
+            onclick="event.stopPropagation()">
+            <button onclick="closeProductDetail()"
+                class="absolute top-4 right-4 z-10 w-8 h-8 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-black/80 transition-colors duration-200">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <img id="modalImg" src="" class="object-cover w-full max-h-[320px] md:max-h-[380px] rounded-t-2xl"
+                alt="Product Image">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4 gap-4">
+                    <h2 id="modalName" class="text-2xl font-bold tracking-tight leading-tight"></h2>
+                    <span id="modalPrice" class="text-xl font-bold text-white whitespace-nowrap"></span>
+                </div>
+                <p id="modalDesc" class="text-zinc-400 mb-6 leading-relaxed"></p>
+
+                <!-- Spec Bar -->
+                <div id="modalDetails" class="grid grid-cols-2 gap-4 border-t border-[#27272a] pt-6 mb-6">
+                    <!-- Injected via JS -->
+                </div>
+
+                <button onclick="closeProductDetail()"
+                    class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-3 rounded-xl transition-colors duration-200">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            const homeTab = document.getElementById('tab-home');
+            const menuTab = document.getElementById('tab-menu');
+            const homeBtn = document.getElementById('tab-home-btn');
+            const menuBtn = document.getElementById('tab-menu-btn');
+
+            if (tabName === 'home') {
+                homeTab.classList.remove('hidden');
+                menuTab.classList.add('hidden');
+
+                homeBtn.classList.add('bg-zinc-800', 'text-white');
+                homeBtn.classList.remove('text-zinc-500', 'hover:text-zinc-300');
+
+                menuBtn.classList.remove('bg-zinc-800', 'text-white');
+                menuBtn.classList.add('text-zinc-500', 'hover:text-zinc-300');
+            } else {
+                homeTab.classList.add('hidden');
+                menuTab.classList.remove('hidden');
+
+                menuBtn.classList.add('bg-zinc-800', 'text-white');
+                menuBtn.classList.remove('text-zinc-500', 'hover:text-zinc-300');
+
+                homeBtn.classList.remove('bg-zinc-800', 'text-white');
+                homeBtn.classList.add('text-zinc-500', 'hover:text-zinc-300');
+            }
+
+            // Smooth scroll to top without jumping
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToCategory(categoryId) {
+            const element = document.getElementById(categoryId);
+            if (element) {
+                const offset = 140; // Offset for sticky header and category nav
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function openProductDetail(el) {
+            // Extract data attributes cleanly
+            const name = el.dataset.name;
+            const image = el.dataset.image;
+            const description = el.dataset.desc;
+            const price = el.dataset.price;
+            const prep = el.dataset.prep;
+            const score = el.dataset.score;
+
+            // Inject basic details
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalImg').src = image;
+            document.getElementById('modalDesc').innerText = description;
+            document.getElementById('modalPrice').innerText = price;
+
+            // Construct spec details safely in JS
+            const detailsHTML = `
+            <div class="flex flex-col">
+                <span class="text-xs text-zinc-500 uppercase tracking-widest mb-1">Hazırlanma</span>
+                <span class="text-sm font-medium text-white">${prep}</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xs text-zinc-500 uppercase tracking-widest mb-1">Servis Derecesi</span>
+                <span class="text-sm font-medium text-white">${score}</span>
+            </div>
+        `;
+            document.getElementById('modalDetails').innerHTML = detailsHTML;
+
+            // Display modal
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductDetail(event) {
+            // If event is passed (clicking the backdrop), only close if the target is the backdrop itself
+            if (event && event.target.id !== 'productModal') return;
+
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Allow Escape key to close modal
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeProductDetail();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

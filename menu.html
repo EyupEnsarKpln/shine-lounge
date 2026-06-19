@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shine Kafe & Lounge — Dijital Menü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/2c42a5a89a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">SHINE KAFE</span>
+                <span class="brand-tag">Lounge</span>
+            </a>
+
+            <a href="index.html" class="back-link" aria-label="Ana sayfaya dön">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+                Ana Sayfa
+            </a>
+        </div>
+    </header>
+
+    <!-- Page intro -->
+    <section class="page-intro">
+        <p class="eyebrow">İstanbul · Kafe & Lounge</p>
+        <h1 class="page-title">Dijital Menü</h1>
+        <p class="page-sub">
+            Seçkin nargile serileri, dünya mutfağından özel lezzetler ve ferahlatıcı içecekler.
+            Bir kategoriye dokun, keşfetmeye başla.
+        </p>
+    </section>
+
+    <!-- Sticky category nav -->
+    <nav class="cat-nav" aria-label="Menü kategorileri">
+        <div class="cat-nav-inner">
+            <button class="cat-btn is-active" data-target="populer" type="button">Popüler</button>
+            <button class="cat-btn" data-target="dunya" type="button">Dünya Mutfağı</button>
+            <button class="cat-btn" data-target="icecek" type="button">İçecekler</button>
+            <button class="cat-btn" data-target="nargile" type="button">Nargile</button>
+        </div>
+    </nav>
+
+    <main class="menu-main">
+
+        <!-- POPÜLER -->
+        <section id="populer" class="menu-section" data-section>
+            <header class="section-head">
+                <h2>Popüler</h2>
+                <p>Sezon Favorileri</p>
+            </header>
+            <div class="card-grid">
+                <article class="menu-card" tabindex="0" data-name="Trüflü Burger & Fries"
+                    data-image="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                    data-desc="160g dana eti, trüf mayonez, cheddar peyniri, çıtır patates kızartması"
+                    data-price="320 TL" data-prep="15 dk" data-score="4.9 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+                            alt="Trüflü Burger & Fries" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Trüflü Burger & Fries</h3>
+                        <p>160g dana eti, trüf mayonez, cheddar peyniri, çıtır patates kızartması</p>
+                        <span class="price">320 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Shine Special Mix"
+                    data-image="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase"
+                    data-price="450 TL" data-prep="5 dk" data-score="5.0 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=600&q=80"
+                            alt="Shine Special Mix" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Shine Special Mix</h3>
+                        <p>Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase</p>
+                        <span class="price">450 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Nachos Platter"
+                    data-image="https://images.unsplash.com/photo-1582169296194-e4d644c48063?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Mısır cipsi, eritilmiş cheddar, jalapeno, guacamole ve ekşi krema"
+                    data-price="240 TL" data-prep="10 dk" data-score="4.7 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1582169296194-e4d644c48063?auto=format&fit=crop&w=600&q=80"
+                            alt="Nachos Platter" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Nachos Platter</h3>
+                        <p>Mısır cipsi, eritilmiş cheddar, jalapeno, guacamole ve ekşi krema</p>
+                        <span class="price">240 TL</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DÜNYA MUTFAĞI -->
+        <section id="dunya" class="menu-section" data-section>
+            <header class="section-head">
+                <h2>Dünya Mutfağı</h2>
+                <p>Sıcak & Soğuk</p>
+            </header>
+            <div class="card-grid">
+                <article class="menu-card" tabindex="0" data-name="Trüflü Fettuccine"
+                    data-image="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Taze fettuccine, kremalı sos, siyah trüf, yaşlı parmesan" data-price="380 TL"
+                    data-prep="18 dk" data-score="4.8 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80"
+                            alt="Trüflü Fettuccine" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Trüflü Fettuccine</h3>
+                        <p>Taze fettuccine, kremalı sos, siyah trüf, yaşlı parmesan</p>
+                        <span class="price">380 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Margherita Pizza"
+                    data-image="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+                    data-desc="İnce hamur, taze mozzarella, domates sos, fesleğen" data-price="300 TL"
+                    data-prep="20 dk" data-score="4.7 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+                            alt="Margherita Pizza" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Margherita Pizza</h3>
+                        <p>İnce hamur, taze mozzarella, domates sos, fesleğen</p>
+                        <span class="price">300 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Tavuk Wrap & Cips"
+                    data-image="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Izgara tavuk, taze sebzeler, özel soslu lavaş, çıtır cips" data-price="240 TL"
+                    data-prep="12 dk" data-score="4.6 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80"
+                            alt="Tavuk Wrap & Cips" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Tavuk Wrap & Cips</h3>
+                        <p>Izgara tavuk, taze sebzeler, özel soslu lavaş, çıtır cips</p>
+                        <span class="price">240 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Çıtır Tavuk Bucket"
+                    data-image="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Çıtır panko kaplı tavuk parçaları, special dip sos ve patates"
+                    data-price="280 TL" data-prep="16 dk" data-score="4.8 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80"
+                            alt="Çıtır Tavuk Bucket" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Çıtır Tavuk Bucket</h3>
+                        <p>Çıtır panko kaplı tavuk parçaları, special dip sos ve patates</p>
+                        <span class="price">280 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Cheesecake"
+                    data-image="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Fırınlanmış New York usulü cheesecake, taze çilek sosu" data-price="160 TL"
+                    data-prep="5 dk" data-score="4.9 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+                            alt="Cheesecake" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Cheesecake</h3>
+                        <p>Fırınlanmış New York usulü cheesecake, taze çilek sosu</p>
+                        <span class="price">160 TL</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- İÇECEKLER -->
+        <section id="icecek" class="menu-section" data-section>
+            <header class="section-head">
+                <h2>İçecekler</h2>
+                <p>Yenileici & Sıcak</p>
+            </header>
+            <div class="card-grid">
+                <article class="menu-card" tabindex="0" data-name="Geleneksel Limonata"
+                    data-image="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Taze sıkılmış limon, nane, damla sakızı şerbeti" data-price="80 TL"
+                    data-prep="5 dk" data-score="4.8 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=600&q=80"
+                            alt="Geleneksel Limonata" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Geleneksel Limonata</h3>
+                        <p>Taze sıkılmış limon, nane, damla sakızı şerbeti</p>
+                        <span class="price">80 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Buzlu Çay & Şeftali"
+                    data-image="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Soğuk demlenmiş siyah çay, taze şeftali püresi" data-price="90 TL"
+                    data-prep="4 dk" data-score="4.7 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+                            alt="Buzlu Çay & Şeftali" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Buzlu Çay & Şeftali</h3>
+                        <p>Soğuk demlenmiş siyah çay, taze şeftali püresi</p>
+                        <span class="price">90 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Türk Kahvesi"
+                    data-image="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Mangalda pişirilmiş, bol köpüklü, lokum eşliğinde" data-price="60 TL"
+                    data-prep="8 dk" data-score="4.9 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+                            alt="Türk Kahvesi" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Türk Kahvesi</h3>
+                        <p>Mangalda pişirilmiş, bol köpüklü, lokum eşliğinde</p>
+                        <span class="price">60 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Buzlu Caramel Latte"
+                    data-image="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Espresso, buz, süt ve özel karamel sosu" data-price="110 TL" data-prep="5 dk"
+                    data-score="4.8 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                            alt="Buzlu Caramel Latte" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Buzlu Caramel Latte</h3>
+                        <p>Espresso, buz, süt ve özel karamel sosu</p>
+                        <span class="price">110 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Classic Mojito"
+                    data-image="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Taze nane, limon, soda ve bol buz ile ferahlatıcı içecek" data-price="120 TL"
+                    data-prep="4 dk" data-score="4.9 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=600&q=80"
+                            alt="Classic Mojito" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Classic Mojito</h3>
+                        <p>Taze nane, limon, soda ve bol buz ile ferahlatıcı içecek</p>
+                        <span class="price">120 TL</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- NARGİLE -->
+        <section id="nargile" class="menu-section" data-section>
+            <header class="section-head">
+                <h2>Nargile</h2>
+                <p>Premium Harmanlar</p>
+            </header>
+            <div class="card-grid">
+                <article class="menu-card" tabindex="0" data-name="Shine Special Mix"
+                    data-image="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase"
+                    data-price="450 TL" data-prep="5 dk" data-score="5.0 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1610557892470-1d0cf6e1a2a2?auto=format&fit=crop&w=600&q=80"
+                            alt="Shine Special Mix" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Shine Special Mix</h3>
+                        <p>Nane, elma, taze ananas ve gizli baharat harmanı, seramik kase</p>
+                        <span class="price">450 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Taze Nane & Limon"
+                    data-image="https://images.unsplash.com/photo-1610100448370-4c5d2b66d6a3?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Doğal taze nane yaprakları, limon kabuğu, hafif ferahlatıcı karışım"
+                    data-price="380 TL" data-prep="4 dk" data-score="4.8 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1610100448370-4c5d2b66d6a3?auto=format&fit=crop&w=600&q=80"
+                            alt="Taze Nane & Limon" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Taze Nane & Limon</h3>
+                        <p>Doğal taze nane yaprakları, limon kabuğu, hafif ferahlatıcı karışım</p>
+                        <span class="price">380 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Çift Elma Serisi"
+                    data-image="https://images.unsplash.com/photo-1582201939062-5d5b7b2c5f7e?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Klasik kırmızı ve yeşil elma karışımı, buzlu sap" data-price="350 TL"
+                    data-prep="4 dk" data-score="4.7 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1582201939062-5d5b7b2c5f7e?auto=format&fit=crop&w=600&q=80"
+                            alt="Çift Elma Serisi" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Çift Elma Serisi</h3>
+                        <p>Klasik kırmızı ve yeşil elma karışımı, buzlu sap</p>
+                        <span class="price">350 TL</span>
+                    </div>
+                </article>
+
+                <article class="menu-card" tabindex="0" data-name="Tropik Patlama"
+                    data-image="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+                    data-desc="Mango, passion fruit, şeftali ve özel buzlu kase sunumu" data-price="480 TL"
+                    data-prep="6 dk" data-score="4.9 / 5.0">
+                    <div class="card-media"><img
+                            src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+                            alt="Tropik Patlama" loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Tropik Patlama</h3>
+                        <p>Mango, passion fruit, şeftali ve özel buzlu kase sunumu</p>
+                        <span class="price">480 TL</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-label">Çalışma Saatleri</p>
+                    <p class="footer-value">Her Gün 12:00 - 02:00</p>
+                </div>
+                <div>
+                    <p class="footer-label">Konum</p>
+                    <p class="footer-value">Levent, İstanbul, Türkiye</p>
+                </div>
+                <div class="footer-right">
+                    <p class="footer-label">Sosyal Medya</p>
+                    <a href="#" class="footer-link">
+                        <i class="fa-brands fa-instagram text-xs"></i>
+                        @shine.kafe
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Shine Kafe & Lounge. Tüm hakları saklıdır.</div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel" role="document">
+            <button class="modal-close" type="button" data-close aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-media">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-body">
+                <div class="modal-head">
+                    <h2 id="modalName"></h2>
+                    <span id="modalPrice" class="modal-price"></span>
+                </div>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div id="modalDetails" class="modal-details"></div>
+                <button class="modal-cta" type="button" data-close>Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu.js" defer></script>
+</body>
+
+</html>
